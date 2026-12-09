@@ -5,7 +5,7 @@
 ## 1. Dataset Preparation
 
 ### Overview & Stratified Split
-We evaluate **PAT-Count** on the **AGAR** (*Annotated Germs for Automated Recognition*) microbial colony benchmark. Following the official protocol, uncountable plates and invalid annotations are excluded, yielding **13,489** valid plates (**337,497** annotated colonies) across four imaging conditions (`bright`, `dark`, `vague`, and `lower-resolution`).
+We evaluate **PAT-Count** on the **[AGAR](https://neurosys.com/agar)** (*Annotated Germs for Automated Recognition*) microbial colony benchmark. Following the official protocol, uncountable plates and invalid annotations are excluded, yielding **13,489** valid plates (**337,497** annotated colonies) across four imaging conditions (`bright`, `dark`, `vague`, and `lower-resolution`).
 
 All valid plates are partitioned into **Train / Validation / Test** splits at an **8:1:1** ratio via subset-stratified sampling with a fixed random seed (`42`):
 
