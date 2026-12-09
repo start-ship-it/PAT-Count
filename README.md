@@ -55,7 +55,13 @@ pip install ultralytics opencv-python numpy pandas scikit-learn matplotlib tqdm
 ---
 
 ### 2.3 Training & Proposal Routing
-1. Run end-to-end supervised fine-tuning on the converted AGAR dataset `weights/yolo26n_best.pt`:
+1. Run end-to-end supervised fine-tuning on the converted AGAR dataset:
 
 ```bash
 python stage1/train_yolo.py
+```
+### 2.2 Model Weights
+* **Stage-1 `YOLO26n` Checkpoint (~10 MB):** Included directly in this repository at `weights/yolo26n_best.pt` for out-of-the-box inference.
+* **Stage-2 `Clean-Semantic LoRA` Adapters:** Download our AGAR-adapted `Qwen3-VL-8B-Instruct` LoRA weights and place them under `checkpoints/qwen3vl_lora/`:
+  * **Hugging Face:** [🤗 PAT-Count Stage-2 LoRA](https://huggingface.co/<YOUR_HF_USERNAME>/PAT-Count-Weights)
+  * **ModelScope:** [🤖 PAT-Count Stage-2 LoRA](https://modelscope.cn/models/<YOUR_MS_USERNAME>/PAT-Count-Weights)
