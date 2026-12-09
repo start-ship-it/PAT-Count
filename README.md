@@ -32,4 +32,19 @@ You can obtain the raw AGAR dataset (or our preprocessed YOLO-format splits) fro
 
 ```bash
 python scripts/convert_agar_to_yolo.py
+```
 
+## 2. Stage-1 Detector: Environment, Weights & Training
+
+### 2.1 Environment Setup
+Create a clean Conda environment and install PyTorch (with CUDA support), `ultralytics`, and the required vision and scientific computing dependencies:
+
+```bash
+conda create -n pat-count python=3.10 -y
+conda activate pat-count
+
+# Install PyTorch matching your CUDA version (e.g., CUDA 12.1 / 12.8)
+pip install torch torchvision --index-url [https://download.pytorch.org/whl/cu121](https://download.pytorch.org/whl/cu121)
+
+# Install Ultralytics (with YOLO26 support) and core utilities
+pip install ultralytics opencv-python numpy pandas scikit-learn matplotlib tqdm
