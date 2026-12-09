@@ -1,6 +1,6 @@
 # PAT-Count: A Prior-Aware Triplet Counting Framework for Microbial Colony Enumeration
 
-<img width="75%" height="75%" alt="Figure1_final1_01" src="https://github.com/user-attachments/assets/91084a42-adc4-4896-9a4d-c5e8242aac56" />
+<img width="100%" height="100%" alt="Figure1_final1_01" src="https://github.com/user-attachments/assets/91084a42-adc4-4896-9a4d-c5e8242aac56" />
 
 ## 1. Dataset Preparation
 
