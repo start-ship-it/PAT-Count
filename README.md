@@ -31,5 +31,5 @@ You can obtain the raw AGAR dataset (or our preprocessed YOLO-format splits) fro
 2. Run the conversion script to filter uncountable plates, perform the stratified `8:1:1` split, and generate YOLO-format labels and `agar_dataset.yaml`:
 
 ```bash
-python scripts/0_convert_agar_to_yolo.py
+python scripts/convert_agar_to_yolo.py
 
