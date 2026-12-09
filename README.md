@@ -74,18 +74,18 @@ Quantitative comparison between **PAT-Count** and representative object detector
   <thead>
     <tr>
       <th rowspan="2" align="left">Method</th>
-      <th colspan="4" align="center">Global Counting</th>
-      <th colspan="3" align="center">Detection Fidelity</th>
-      <th colspan="4" align="center">Official Subset MAE</th>
+      <th colspan="4" align="center">Global&nbsp;Counting</th>
+      <th colspan="3" align="center">Detection&nbsp;Fidelity</th>
+      <th colspan="4" align="center">Official&nbsp;Subset&nbsp;MAE</th>
     </tr>
     <tr>
       <th align="center">MAE&nbsp;↓</th>
       <th align="center">RMSE&nbsp;↓</th>
-      <th align="center">sMAPE&nbsp;(%)&nbsp;↓</th>
+      <th align="center">sMAPE(%)&nbsp;↓</th>
       <th align="center"><i>R</i><sup>2</sup>&nbsp;↑</th>
       <th align="center">Precision&nbsp;↑</th>
       <th align="center">Recall&nbsp;↑</th>
-      <th align="center"><i>F</i><sub>1</sub>-score&nbsp;↑</th>
+      <th align="center"><i>F</i><sub>1</sub>&#8209;score&nbsp;↑</th>
       <th align="center">Bright&nbsp;↓</th>
       <th align="center">Dark&nbsp;↓</th>
       <th align="center">Vague&nbsp;↓</th>
@@ -108,7 +108,7 @@ Quantitative comparison between **PAT-Count** and representative object detector
       <td align="center">6.7681</td>
     </tr>
     <tr>
-      <td align="left">Faster&nbsp;R-CNN</td>
+      <td align="left">Faster&nbsp;R&#8209;CNN</td>
       <td align="center">10.5969</td>
       <td align="center">25.7561</td>
       <td align="center">55.85</td>
@@ -136,7 +136,7 @@ Quantitative comparison between **PAT-Count** and representative object detector
       <td align="center">1.2532</td>
     </tr>
     <tr>
-      <td align="left">RT-DETR</td>
+      <td align="left">RT&#8209;DETR</td>
       <td align="center">2.9342</td>
       <td align="center">7.3938</td>
       <td align="center">13.13</td>
@@ -206,7 +206,7 @@ Quantitative comparison between **PAT-Count** and representative object detector
       <td align="center">0.4106</td>
     </tr>
     <tr>
-      <td align="left"><b>PAT-Count&nbsp;(Ours)</b></td>
+      <td align="left"><b>PAT&#8209;Count&nbsp;(Ours)</b></td>
       <td align="center"><b>0.6228</b></td>
       <td align="center"><b>3.4453</b></td>
       <td align="center"><u>2.64</u></td>
@@ -221,9 +221,3 @@ Quantitative comparison between **PAT-Count** and representative object detector
     </tr>
   </tbody>
 </table>
-
-### Key Takeaways
-* **Overall Counting & Detection Gains:** Over the Stage-1 `YOLO26n` baseline, **PAT-Count** reduces global MAE by **5.49%** (`0.6590` $\rightarrow$ `0.6228`, Wilcoxon $p < 0.01$) and sMAPE by **15.92%** (`3.14%` $\rightarrow$ `2.64%`, $p < 0.01$), ranking first in global MAE, RMSE, $R^2$, Precision, and $F_1$-score.
-* **Challenging Imaging Regimes:** Achieves the lowest MAE across all three visually degraded partitions—**Dark** (`-7.77%`), **Vague** (`-4.46%`), and **LowRes** (`-7.23%`).
-
----
