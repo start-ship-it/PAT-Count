@@ -51,7 +51,7 @@ pip install ultralytics opencv-python numpy pandas scikit-learn matplotlib tqdm
 ### 2.2 Model Weights
 * **Pretrained Backbone (`yolo26n.pt`):** Automatically downloaded by `ultralytics` when launching the training script.
 * **Fine-Tuned Stage-1 Weights (`best.pt`):** To skip Stage-1 training and proceed directly to proposal routing or Stage-2 adjudication, download our AGAR-trained `YOLO26n` checkpoint and place it under `checkpoints/yolo26n_agar_best.pt`:
-  * **YOLO:** [YOLO26 Weights](https://github.com/ultralytics/yolo26)
+  * [YOLO26](https://github.com/ultralytics/yolo26) [yolo26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n)
 ---
 
 ### 2.3 Training & Proposal Routing
