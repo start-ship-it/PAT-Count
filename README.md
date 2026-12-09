@@ -31,7 +31,7 @@ You can obtain the raw AGAR dataset (or our preprocessed YOLO-format splits) fro
 2. Run the conversion script to filter uncountable plates, perform the stratified `8:1:1` split, and generate YOLO-format labels and `agar_dataset.yaml`:
 
 ```bash
-python scripts/convert_agar_to_yolo.py
+python stage1/convert_agar_to_yolo.py
 ```
 
 ## 2. Stage-1 Detector: Environment, Weights & Training
@@ -51,13 +51,11 @@ pip install ultralytics opencv-python numpy pandas scikit-learn matplotlib tqdm
 ### 2.2 Model Weights
 * **Pretrained Backbone (`yolo26n.pt`):** Automatically downloaded by `ultralytics` when launching the training script.
 * **Fine-Tuned Stage-1 Weights (`best.pt`):** To skip Stage-1 training and proceed directly to proposal routing or Stage-2 adjudication, download our AGAR-trained `YOLO26n` checkpoint and place it under `checkpoints/yolo26n_agar_best.pt`:
-  * **Hugging Face:** [🤗 YOLO26n-AGAR Weights](https://huggingface.co/<YOUR_HF_USERNAME>/<YOUR_MODEL_REPO>)
-  * **ModelScope:** [🤖 YOLO26n-AGAR Weights](https://modelscope.cn/models/<YOUR_MS_USERNAME>/<YOUR_MODEL_REPO>)
-
+  * **YOLO:** [YOLO26 Weights](https://github.com/ultralytics/yolo26)
 ---
 
 ### 2.3 Training & Proposal Routing
 1. Run end-to-end supervised fine-tuning on the converted AGAR dataset:
 
 ```bash
-python scripts/train_yolo.py
+python stage1/train_yolo.py
