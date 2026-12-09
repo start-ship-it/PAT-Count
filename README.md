@@ -69,7 +69,7 @@ python stage1/train_yolo.py
 ## 3. Main Results on AGAR Benchmark
 
 Quantitative comparison between **PAT-Count** and representative object detectors across five architectural families on the held-out AGAR test set ($\lvert\mathcal{T}\rvert = 1,352$ plates, $34,646$ colonies). The **best** and <u>second-best</u> results in each column are highlighted in **bold** and <u>underlined</u>, respectively.
-[Grounding DINO](https://github.com/IDEA-Research/GroundingDINO) [Faster R-CNN](https://github.com/ShaoqingRen/faster_rcnn) [FCOS](https://github.com/tianzhi0549/FCOS) [RT-DETR](https://github.com/lyuwenyu/RT-DETR) [CenterNet](https://github.com/xingyizhou/CenterNet) 
+[Grounding DINO](https://github.com/IDEA-Research/GroundingDINO)([🤗 grounding-dino-base](https://www.modelscope.cn/models/muse/grounding-dino-base/files)) [Faster R-CNN](https://github.com/ShaoqingRen/faster_rcnn) [FCOS](https://github.com/tianzhi0549/FCOS) [RT-DETR](https://github.com/lyuwenyu/RT-DETR) [CenterNet](https://github.com/xingyizhou/CenterNet) 
 <table>
   <thead>
     <tr>
