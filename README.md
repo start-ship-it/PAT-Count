@@ -39,7 +39,7 @@ python scripts/convert_agar_to_yolo.py
 ### 2.1 Environment Setup
 Create a clean Conda environment and install PyTorch (with CUDA support), `ultralytics`, and the required vision and scientific computing dependencies:
 
-```bash
+
 conda create -n pat-count python=3.10 -y
 conda activate pat-count
 
@@ -48,3 +48,19 @@ pip install torch torchvision --index-url [https://download.pytorch.org/whl/cu12
 
 # Install Ultralytics (with YOLO26 support) and core utilities
 pip install ultralytics opencv-python numpy pandas scikit-learn matplotlib tqdm
+
+---
+
+### 2.2 Model Weights
+* **Pretrained Backbone (`yolo26n.pt`):** Automatically downloaded by `ultralytics` when launching the training script.
+* **Fine-Tuned Stage-1 Weights (`best.pt`):** To skip Stage-1 training and proceed directly to proposal routing or Stage-2 adjudication, download our AGAR-trained `YOLO26n` checkpoint and place it under `checkpoints/yolo26n_agar_best.pt`:
+  * **Hugging Face:** [🤗 YOLO26n-AGAR Weights](https://huggingface.co/<YOUR_HF_USERNAME>/<YOUR_MODEL_REPO>)
+  * **ModelScope:** [🤖 YOLO26n-AGAR Weights](https://modelscope.cn/models/<YOUR_MS_USERNAME>/<YOUR_MODEL_REPO>)
+
+---
+
+### 2.3 Training & Proposal Routing
+1. Run end-to-end supervised fine-tuning on the converted AGAR dataset:
+
+```bash
+python scripts/train_yolo.py
