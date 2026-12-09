@@ -1,0 +1,173 @@
+import os
+import re
+import numpy as np
+from ultralytics import RTDETR
+from tqdm import tqdm
+
+# ================= 配置区 =================
+TEST_IMAGE_DIR = "/root/autodl-tmp/yolo26n/AGAR_YOLO_Format/images/test"
+TEST_LABEL_DIR = "/root/autodl-tmp/yolo26n/AGAR_YOLO_Format/labels/test"
+RTDETR_WEIGHTS = "/root/autodl-tmp/yolo26n/yolov11/redetr_best_weight.pt"
+
+MODEL_NAME = "RT-DETR"
+IMGSZ = 1024
+CONF_THRESH = 0.25
+IOU_THRESH = 0.50
+# ==========================================
+
+
+def get_agar_subset(filename):
+    """根据 AGAR 官方 ID 区间划分客观子集"""
+    match = re.search(r'(\d+)', filename)
+    if not match:
+        return "unknown"
+    file_id = int(match.group(1))
+    if 1 <= file_id <= 2088:
+        return "bright"
+    elif 2089 <= file_id <= 11737:
+        return "dark"
+    elif 11738 <= file_id <= 12731:
+        return "vague"
+    elif 12732 <= file_id <= 18000:
+        return "lower-resolution"
+    return "unknown"
+
+
+def load_gt_boxes_xyxyn(filename):
+    """读取 YOLO txt 标签并转为归一化 [x1, y1, x2, y2]"""
+    txt_name = os.path.splitext(filename)[0] + ".txt"
+    txt_path = os.path.join(TEST_LABEL_DIR, txt_name)
+    if not os.path.exists(txt_path):
+        return np.zeros((0, 4), dtype=np.float32)
+
+    boxes = []
+    with open(txt_path, "r") as f:
+        for line in f:
+            parts = line.strip().split()
+            if len(parts) >= 5:
+                cx, cy, w, h = map(float, parts[1:5])
+                boxes.append([cx - w / 2.0, cy - h / 2.0, cx + w / 2.0, cy + h / 2.0])
+    return np.array(boxes, dtype=np.float32) if boxes else np.zeros((0, 4), dtype=np.float32)
+
+
+def compute_iou_matrix(boxes1, boxes2):
+    area1 = np.maximum(0.0, boxes1[:, 2] - boxes1[:, 0]) * np.maximum(0.0, boxes1[:, 3] - boxes1[:, 1])
+    area2 = np.maximum(0.0, boxes2[:, 2] - boxes2[:, 0]) * np.maximum(0.0, boxes2[:, 3] - boxes2[:, 1])
+
+    lt = np.maximum(boxes1[:, None, :2], boxes2[None, :, :2])
+    rb = np.minimum(boxes1[:, None, 2:], boxes2[None, :, 2:])
+    wh = np.maximum(0.0, rb - lt)
+    inter = wh[:, :, 0] * wh[:, :, 1]
+    union = area1[:, None] + area2[None, :] - inter
+    return inter / np.maximum(union, 1e-8)
+
+
+def match_predictions(pred_boxes, pred_confs, gt_boxes, iou_thresh=0.5):
+    n_pred, n_gt = len(pred_boxes), len(gt_boxes)
+    if n_pred == 0:
+        return 0, 0, n_gt
+    if n_gt == 0:
+        return 0, n_pred, 0
+
+    order = np.argsort(-pred_confs)
+    pred_boxes = pred_boxes[order]
+    iou_mat = compute_iou_matrix(pred_boxes, gt_boxes)
+
+    matched_gt = set()
+    tp = 0
+    for i in range(n_pred):
+        best_j = int(np.argmax(iou_mat[i]))
+        if iou_mat[i, best_j] >= iou_thresh and best_j not in matched_gt:
+            tp += 1
+            matched_gt.add(best_j)
+
+    return tp, n_pred - tp, n_gt - tp
+
+
+def compute_all_metrics(preds, gt, subsets, total_tp, total_fp, total_fn):
+    preds = np.array(preds, dtype=np.float64)
+    gt = np.array(gt, dtype=np.float64)
+    subsets = np.array(subsets)
+    errors = preds - gt
+    abs_errors = np.abs(errors)
+
+    mae = np.mean(abs_errors)
+    rmse = np.sqrt(np.mean(errors ** 2))
+    denom = (np.abs(preds) + np.abs(gt)) / 2.0
+    smape = 100.0 * np.mean(np.where(denom > 0, abs_errors / denom, 0.0))
+    ss_res = np.sum(errors ** 2)
+    ss_tot = np.sum((gt - np.mean(gt)) ** 2)
+    r2 = 1.0 - ss_res / np.maximum(ss_tot, 1e-8)
+
+    precision = total_tp / max(total_tp + total_fp, 1)
+    recall = total_tp / max(total_tp + total_fn, 1)
+    f1 = 2 * precision * recall / max(precision + recall, 1e-8)
+
+    subset_maes, subset_counts = {}, {}
+    for cat in ["bright", "dark", "vague", "lower-resolution"]:
+        mask = (subsets == cat)
+        subset_counts[cat] = int(np.sum(mask))
+        subset_maes[cat] = float(np.mean(abs_errors[mask])) if np.any(mask) else 0.0
+
+    return {
+        "MAE": mae, "RMSE": rmse, "sMAPE": smape, "R2": r2,
+        "Precision": precision, "Recall": recall, "F1": f1,
+        "subset_maes": subset_maes, "subset_counts": subset_counts,
+    }
+
+
+def evaluate_baseline():
+    print(f"🚀 正在加载 {MODEL_NAME} 模型: {RTDETR_WEIGHTS}")
+    model = RTDETR(RTDETR_WEIGHTS)
+
+    image_files = sorted([f for f in os.listdir(TEST_IMAGE_DIR) if f.lower().endswith((".jpg", ".png"))])
+    print(f"🔍 找到 {len(image_files)} 张测试图片，开始推理 (imgsz={IMGSZ}, conf={CONF_THRESH}, IoU={IOU_THRESH})...")
+
+    gt_counts, pred_counts, subsets = [], [], []
+    total_tp = total_fp = total_fn = 0
+
+    for img_name in tqdm(image_files, desc=f"{MODEL_NAME} 推理中"):
+        gt_boxes = load_gt_boxes_xyxyn(img_name)
+        gt_counts.append(len(gt_boxes))
+        subsets.append(get_agar_subset(img_name))
+
+        img_path = os.path.join(TEST_IMAGE_DIR, img_name)
+        res = model.predict(img_path, conf=CONF_THRESH, imgsz=IMGSZ, verbose=False)
+
+        boxes_obj = res[0].boxes
+        if len(boxes_obj) > 0:
+            pred_boxes = boxes_obj.xyxyn.cpu().numpy()
+            pred_confs = boxes_obj.conf.cpu().numpy()
+        else:
+            pred_boxes = np.zeros((0, 4), dtype=np.float32)
+            pred_confs = np.zeros((0,), dtype=np.float32)
+
+        pred_counts.append(len(pred_boxes))
+        tp, fp, fn = match_predictions(pred_boxes, pred_confs, gt_boxes, iou_thresh=IOU_THRESH)
+        total_tp += tp
+        total_fp += fp
+        total_fn += fn
+
+    m = compute_all_metrics(pred_counts, gt_counts, subsets, total_tp, total_fp, total_fn)
+    sc = m["subset_counts"]
+    sm = m["subset_maes"]
+
+    print("\n" + "=" * 115)
+    print(f"🏆 {MODEL_NAME} 评估结果 (imgsz={IMGSZ}, conf={CONF_THRESH}, IoU={IOU_THRESH})")
+    print("=" * 115)
+    print(f"{'Method':<14} | {'MAE↓':<8} | {'RMSE↓':<8} | {'sMAPE(%)↓':<10} | {'R2↑':<8} | {'Prec↑':<8} | {'Rec↑':<8} | {'F1↑':<8}")
+    print("-" * 115)
+    print(f"{MODEL_NAME:<14} | {m['MAE']:<8.4f} | {m['RMSE']:<8.4f} | {m['sMAPE']:<10.2f} | {m['R2']:<8.4f} | {m['Precision']:<8.4f} | {m['Recall']:<8.4f} | {m['F1']:<8.4f}")
+    print("-" * 115)
+    print(
+        f"AGAR 官方子集 MAE: "
+        f"Bright(n={sc['bright']})={sm['bright']:.4f} | "
+        f"Dark(n={sc['dark']})={sm['dark']:.4f} | "
+        f"Vague(n={sc['vague']})={sm['vague']:.4f} | "
+        f"LowRes(n={sc['lower-resolution']})={sm['lower-resolution']:.4f}"
+    )
+    print("=" * 115)
+
+
+if __name__ == "__main__":
+    evaluate_baseline()
