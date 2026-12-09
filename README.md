@@ -221,3 +221,9 @@ Quantitative comparison between **PAT-Count** and representative object detector
     </tr>
   </tbody>
 </table>
+
+### Key Takeaways
+* **Overall Counting & Detection Gains:** Over the Stage-1 `YOLO26n` baseline, **PAT-Count** reduces global MAE by **5.49%** (`0.6590` $\rightarrow$ `0.6228`, Wilcoxon $p < 0.01$) and sMAPE by **15.92%** (`3.14%` $\rightarrow$ `2.64%`, $p < 0.01$), ranking first in global MAE, RMSE, $R^2$, Precision, and $F_1$-score.
+* **Challenging Imaging Regimes:** Achieves the lowest MAE across all three visually degraded partitions—**Dark** (`-7.77%`), **Vague** (`-4.46%`), and **LowRes** (`-7.23%`).
+
+---
