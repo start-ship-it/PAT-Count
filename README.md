@@ -65,3 +65,165 @@ python stage1/train_yolo.py
 * **Stage-2 `Clean-Semantic LoRA` Adapters:** Download our AGAR-adapted `Qwen3-VL-8B-Instruct` LoRA weights and place them under `PAT_Count/pat_a_ckpt_clean_single.zip` `PAT_Count/pat_a_ckpt_clean_triplet.zip`:
   * **Hugging Face:** [🤗 Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) [🤗 PAT_Count](https://huggingface.co/starttt/PAT_Count/tree/main)
   * **ModelScope:** [🤖 Qwen3-VL-8B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct/files)
+
+## 3. Main Results on AGAR Benchmark
+
+Quantitative comparison between **PAT-Count** and representative object detectors across five architectural families on the held-out AGAR test set ($\lvert\mathcal{T}\rvert = 1,352$ plates, $34,646$ colonies). The **best** and <u>second-best</u> results in each column are highlighted in **bold** and <u>underlined</u>, respectively.
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Method</th>
+      <th colspan="4" align="center">Global Counting</th>
+      <th colspan="3" align="center">Detection Fidelity</th>
+      <th colspan="4" align="center">Official Subset MAE</th>
+    </tr>
+    <tr>
+      <th align="center">MAE&nbsp;↓</th>
+      <th align="center">RMSE&nbsp;↓</th>
+      <th align="center">sMAPE&nbsp;(%)&nbsp;↓</th>
+      <th align="center"><i>R</i><sup>2</sup>&nbsp;↑</th>
+      <th align="center">Precision&nbsp;↑</th>
+      <th align="center">Recall&nbsp;↑</th>
+      <th align="center"><i>F</i><sub>1</sub>-score&nbsp;↑</th>
+      <th align="center">Bright&nbsp;↓</th>
+      <th align="center">Dark&nbsp;↓</th>
+      <th align="center">Vague&nbsp;↓</th>
+      <th align="center">LowRes&nbsp;↓</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Grounding&nbsp;DINO</td>
+      <td align="center">12.6642</td>
+      <td align="center">28.9430</td>
+      <td align="center">72.47</td>
+      <td align="center">0.3407</td>
+      <td align="center">0.7128</td>
+      <td align="center">0.6070</td>
+      <td align="center">0.6557</td>
+      <td align="center">26.3664</td>
+      <td align="center">14.1493</td>
+      <td align="center">12.5682</td>
+      <td align="center">6.7681</td>
+    </tr>
+    <tr>
+      <td align="left">Faster&nbsp;R-CNN</td>
+      <td align="center">10.5969</td>
+      <td align="center">25.7561</td>
+      <td align="center">55.85</td>
+      <td align="center">0.4779</td>
+      <td align="center">0.6372</td>
+      <td align="center">0.4060</td>
+      <td align="center">0.4960</td>
+      <td align="center">19.7786</td>
+      <td align="center">11.1855</td>
+      <td align="center">11.1477</td>
+      <td align="center">7.1043</td>
+    </tr>
+    <tr>
+      <td align="left">FCOS</td>
+      <td align="center">2.9689</td>
+      <td align="center">10.8190</td>
+      <td align="center">21.90</td>
+      <td align="center">0.9079</td>
+      <td align="center">0.8862</td>
+      <td align="center">0.8607</td>
+      <td align="center">0.8733</td>
+      <td align="center">8.8092</td>
+      <td align="center">2.9985</td>
+      <td align="center">3.2159</td>
+      <td align="center">1.2532</td>
+    </tr>
+    <tr>
+      <td align="left">RT-DETR</td>
+      <td align="center">2.9342</td>
+      <td align="center">7.3938</td>
+      <td align="center">13.13</td>
+      <td align="center">0.9570</td>
+      <td align="center">0.9182</td>
+      <td align="center">0.8429</td>
+      <td align="center">0.8789</td>
+      <td align="center">5.1298</td>
+      <td align="center">3.2127</td>
+      <td align="center">2.7045</td>
+      <td align="center">1.9723</td>
+    </tr>
+    <tr>
+      <td align="left">CenterNet</td>
+      <td align="center">1.7130</td>
+      <td align="center">7.4815</td>
+      <td align="center">7.98</td>
+      <td align="center">0.9559</td>
+      <td align="center">0.9179</td>
+      <td align="center">0.8946</td>
+      <td align="center">0.9061</td>
+      <td align="center">5.7099</td>
+      <td align="center">1.6229</td>
+      <td align="center">0.9659</td>
+      <td align="center">0.8660</td>
+    </tr>
+    <tr>
+      <td align="left">YOLOv12n</td>
+      <td align="center">0.6783</td>
+      <td align="center">3.5210</td>
+      <td align="center">3.34</td>
+      <td align="center">0.9902</td>
+      <td align="center">0.9671</td>
+      <td align="center">0.9691</td>
+      <td align="center">0.9681</td>
+      <td align="center">1.2901</td>
+      <td align="center">0.7466</td>
+      <td align="center">0.5909</td>
+      <td align="center">0.4277</td>
+    </tr>
+    <tr>
+      <td align="left">YOLOv11n</td>
+      <td align="center"><u>0.6428</u></td>
+      <td align="center">3.5247</td>
+      <td align="center"><b>2.41</b></td>
+      <td align="center">0.9902</td>
+      <td align="center">0.9683</td>
+      <td align="center">0.9700</td>
+      <td align="center">0.9691</td>
+      <td align="center"><b>1.1603</b></td>
+      <td align="center"><u>0.7330</u></td>
+      <td align="center">0.5568</td>
+      <td align="center"><u>0.3872</u></td>
+    </tr>
+    <tr>
+      <td align="left">YOLO26n</td>
+      <td align="center">0.6590</td>
+      <td align="center"><u>3.4589</u></td>
+      <td align="center">3.14</td>
+      <td align="center"><u>0.9906</u></td>
+      <td align="center"><u>0.9692</u></td>
+      <td align="center"><b>0.9713</b></td>
+      <td align="center"><u>0.9703</u></td>
+      <td align="center"><u>1.2443</u></td>
+      <td align="center">0.7391</td>
+      <td align="center"><u>0.5114</u></td>
+      <td align="center">0.4106</td>
+    </tr>
+    <tr>
+      <td align="left"><b>PAT-Count&nbsp;(Ours)</b></td>
+      <td align="center"><b>0.6228</b></td>
+      <td align="center"><b>3.4453</b></td>
+      <td align="center"><u>2.64</u></td>
+      <td align="center"><b>0.9907</b></td>
+      <td align="center"><b>0.9715</b></td>
+      <td align="center"><u>0.9707</u></td>
+      <td align="center"><b>0.9711</b></td>
+      <td align="center">1.2824</td>
+      <td align="center"><b>0.6817</b></td>
+      <td align="center"><b>0.4886</b></td>
+      <td align="center"><b>0.3809</b></td>
+    </tr>
+  </tbody>
+</table>
+
+### Key Takeaways
+* **Overall Counting & Detection Gains:** Over the Stage-1 `YOLO26n` baseline, **PAT-Count** reduces global MAE by **5.49%** (`0.6590` $\rightarrow$ `0.6228`, Wilcoxon $p < 0.01$) and sMAPE by **15.92%** (`3.14%` $\rightarrow$ `2.64%`, $p < 0.01$), ranking first in global MAE, RMSE, $R^2$, Precision, and $F_1$-score.
+* **Challenging Imaging Regimes:** Achieves the lowest MAE across all three visually degraded partitions—**Dark** (`-7.77%`), **Vague** (`-4.46%`), and **LowRes** (`-7.23%`).
+
+---
