@@ -21,8 +21,8 @@ All valid plates are partitioned into **Train / Validation / Test** splits at an
 ### Download Links
 You can obtain the raw AGAR dataset (or our preprocessed YOLO-format splits) from either **Hugging Face** or **ModelScope**:
 
-* **Hugging Face:** [🤗 AGAR Dataset Mirror](https://huggingface.co/datasets/<YOUR_HF_USERNAME>/<YOUR_AGAR_REPO>)
-* **ModelScope:** [🤖 AGAR Dataset Mirror](https://modelscope.cn/datasets/<YOUR_MS_USERNAME>/<YOUR_AGAR_REPO>)
+* **Hugging Face:** [🤗 AGAR Dataset Mirror]([https://huggingface.co/datasets/<YOUR_HF_USERNAME>/<YOUR_AGAR_REPO>](https://huggingface.co/datasets/leodriesch/agar/tree/main))
+* **ModelScope:** [🤖 AGAR Dataset Mirror]([https://modelscope.cn/datasets/<YOUR_MS_USERNAME>/<YOUR_AGAR_REPO>](https://www.modelscope.cn/datasets/OmniData/AGAR/files))
 
 ---
 
