@@ -9,20 +9,20 @@ We evaluate **PAT-Count** on the **AGAR** (*Annotated Germs for Automated Recogn
 
 All valid plates are partitioned into **Train / Validation / Test** splits at an **8:1:1** ratio via subset-stratified sampling with a fixed random seed (`42`):
 
-| Split | Plates | Annotated Colonies | Breakdown / Notes |
+| Split | Plates | Colonies | Breakdown / Notes |
 | :--- | :---: | :---: | :--- |
-| **Train** | 10,789 | 270,727 | Used for Stage-1 YOLO26n training & Stage-2 Clean-Semantic LoRA corpus ($\lvert\mathcal{D}\rvert = 2,756$) |
-| **Validation ($\mathcal{V}$)** | 1,348 | 32,124 | Contains $\lvert\mathcal{V}_2\rvert = 1,311$ boundary proposals for zero-leakage calibration ($\theta^{\ast}, \tau^{\ast}$) |
+| **Train** | 10,789 | 270,727 | Stage-1 YOLO26n & Stage-2 Clean-Semantic LoRA (${\lvert}\mathcal{D}{\rvert} = 2,756$) |
+| **Val ($\mathcal{V}$)** | 1,348 | 32,124 | Zero-leakage calibration ($\theta^{\ast}, \tau^{\ast}$; ${\lvert}\mathcal{V}_2{\rvert} = 1,311$) |
 | **Test ($\mathcal{T}$)** | 1,352 | 34,646 | `Bright` (131) · `Dark` (663) · `Vague` (88) · `LowRes` (470) |
-| **Total** | **13,489** | **337,497** | Single-class detection (`0: colony`) |
+| **Total** | **13,489** | **337,497** | Single-class colony detection (`0: colony`) |
 
 ---
 
 ### Download Links
 You can obtain the raw AGAR dataset (or our preprocessed YOLO-format splits) from either **Hugging Face** or **ModelScope**:
 
-* **Hugging Face:** [🤗 AGAR Dataset Mirror]([https://huggingface.co/datasets/<YOUR_HF_USERNAME>/<YOUR_AGAR_REPO>](https://huggingface.co/datasets/leodriesch/agar/tree/main))
-* **ModelScope:** [🤖 AGAR Dataset Mirror]([https://modelscope.cn/datasets/<YOUR_MS_USERNAME>/<YOUR_AGAR_REPO>](https://www.modelscope.cn/datasets/OmniData/AGAR/files))
+* **Hugging Face:** [🤗 AGAR Dataset Mirror](https://huggingface.co/datasets/leodriesch/agar/tree/main)
+* **ModelScope:** [🤖 AGAR Dataset Mirror](https://www.modelscope.cn/datasets/OmniData/AGAR/files)
 
 ---
 
