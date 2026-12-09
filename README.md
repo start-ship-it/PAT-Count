@@ -62,6 +62,7 @@ python stage1/train_yolo.py
 ```
 ### 2.2 Model Weights
 * **Stage-1 `YOLO26n` Checkpoint (~10 MB):** Included directly in this repository at `weights/yolo26n_best.pt` for out-of-the-box inference.
-* **Stage-2 `Clean-Semantic LoRA` Adapters:** Download our AGAR-adapted `Qwen3-VL-8B-Instruct` LoRA weights and place them under `checkpoints/qwen3vl_lora/`:
-  * **Hugging Face:** [🤗 PAT-Count Stage-2 LoRA](https://huggingface.co/<YOUR_HF_USERNAME>/PAT-Count-Weights)
-  * **ModelScope:** [🤖 PAT-Count Stage-2 LoRA](https://modelscope.cn/models/<YOUR_MS_USERNAME>/PAT-Count-Weights)
+* **Stage-2 `Clean-Semantic LoRA` Adapters:** Download our AGAR-adapted `Qwen3-VL-8B-Instruct` LoRA weights and place them under `PAT_Count/pat_a_ckpt_clean_single.zip` `PAT_Count/pat_a_ckpt_clean_triplet.zip`:
+  * **Hugging Face:** [🤗 Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
+  * **Hugging Face:** [🤗 PAT_Count](https://huggingface.co/starttt/PAT_Count/tree/main)
+  * **ModelScope:** [🤖 Qwen3-VL-8B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct/files)
