@@ -11,8 +11,8 @@ All valid plates are partitioned into **Train / Validation / Test** splits at an
 
 | Split | Plates | Annotated Colonies | Breakdown / Notes |
 | :--- | :---: | :---: | :--- |
-| **Train** | 10,789 | 270,727 | Used for Stage-1 YOLO26n training & Stage-2 Clean-Semantic LoRA corpus ($\Vert{}\mathcal{D}\Vert{} = 2,756$) |
-| **Validation ($\mathcal{V}$)** | 1,348 | 32,124 | Contains $\Vert{}\mathcal{V}_2\Vert{} = 1,311$ boundary proposals for zero-leakage calibration ($\theta^*, \tau^*$) |
+| **Train** | 10,789 | 270,727 | Used for Stage-1 YOLO26n training & Stage-2 Clean-Semantic LoRA corpus ($\lvert\mathcal{D}\rvert = 2,756$) |
+| **Validation ($\mathcal{V}$)** | 1,348 | 32,124 | Contains $\lvert\mathcal{V}_2\rvert = 1,311$ boundary proposals for zero-leakage calibration ($\theta^{\ast}, \tau^{\ast}$) |
 | **Test ($\mathcal{T}$)** | 1,352 | 34,646 | `Bright` (131) · `Dark` (663) · `Vague` (88) · `LowRes` (470) |
 | **Total** | **13,489** | **337,497** | Single-class detection (`0: colony`) |
 
